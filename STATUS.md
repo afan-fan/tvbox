@@ -1,8 +1,8 @@
 # 探活结果
 
-最近更新：2026-12-08 14:36 (UTC+8)
+最近更新：2026-12-09 12:27 (UTC+8)
 
-存活 **43** / 43
+存活 **42** / 43
 
 ## 存活
 
@@ -29,7 +29,6 @@
 | 小马 [28KB] | 27 KB | `https://szyyds.cn/tv/x.json` |
 | 茄子库 [25KB] | 26 KB | `https://700sjro44343.vicp.fun/eggp/qzku/tv.json` |
 | 潇洒 [25KB] | 25 KB | `https://qist.wyfc.qzz.io/xiaosa/api.json` |
-| 余生 [24KB] | 24 KB | `https://ysys.lic10.cn/ys/` |
 | 香雅情 [23KB] | 23 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json` |
 | 肥猫(临时) [21KB] | 21 KB | `https://play.iptv365.org/%E8%82%A5%E7%8C%AB/api.json` |
 | 胜寒 [19KB] | 19 KB | `https://raw.bgithub.xyz/hanhan8127/TVBox/main/hanXC.json` |
@@ -56,3 +55,4 @@
 
 | 单仓 | 原因 | 地址 |
 |---|---|---|
+| 余生 [24KB] | URLError | `https://ysys.lic10.cn/ys/` |
