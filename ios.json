@@ -1,5 +1,5 @@
 {
-  "name": "iOS 影视 8 源 · 国内镜像",
+  "name": "iOS 影视 3 源 · 独播 TVB 魔都",
   "sites": [
     {
       "key": "独播影视",
@@ -12,20 +12,15 @@
       "changeable": 0
     },
     {
-      "key": "cluntop-wencai-mw",
-      "name": "文才影视",
+      "key": "tvb云播",
+      "name": "TVB • 云播",
       "type": 3,
-      "api": "https://cdn.jsdmirror.com/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/app-mw.js",
+      "api": "https://cdn.jsdmirror.com/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/tvb-cloud.js",
       "searchable": 1,
-      "quickSearch": 1,
+      "quickSearch": 0,
       "filterable": 1,
       "changeable": 0,
-      "ext": {
-        "sites": [
-          "https://www.jiabaide.cn",
-          "https://www.sizhengxt.com"
-        ]
-      }
+      "ext": "http://app.tuxianimg.com"
     },
     {
       "key": "af-魔都",
@@ -105,131 +100,6 @@
           ]
         ]
       }
-    },
-    {
-      "key": "af-如意",
-      "name": "如意 • 影视",
-      "type": 3,
-      "api": "https://cdn.jsdmirror.com/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/cms-json.js",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "ext": {
-        "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
-        "categories": [
-          [
-            "13",
-            "国产剧"
-          ],
-          [
-            "6",
-            "动作片"
-          ],
-          [
-            "7",
-            "喜剧片"
-          ],
-          [
-            "11",
-            "剧情片"
-          ],
-          [
-            "9",
-            "科幻片"
-          ],
-          [
-            "12",
-            "战争片"
-          ],
-          [
-            "14",
-            "香港剧"
-          ],
-          [
-            "16",
-            "欧美剧"
-          ],
-          [
-            "25",
-            "大陆综艺"
-          ],
-          [
-            "29",
-            "国产动漫"
-          ],
-          [
-            "30",
-            "日韩动漫"
-          ],
-          [
-            "31",
-            "欧美动漫"
-          ],
-          [
-            "1",
-            "电影片"
-          ],
-          [
-            "8",
-            "爱情片"
-          ],
-          [
-            "15",
-            "韩国剧"
-          ],
-          [
-            "22",
-            "日本剧"
-          ],
-          [
-            "47",
-            "动画电影"
-          ]
-        ]
-      }
-    },
-    {
-      "key": "荐片",
-      "name": "荐片 • 优先高清4",
-      "type": 3,
-      "api": "https://cdn.jsdmirror.com/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/jianpian.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 0
-    },
-    {
-      "key": "cluntop-jieyingshi",
-      "name": "界影视",
-      "type": 3,
-      "api": "https://cdn.jsdmirror.com/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/jpys.js",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 1,
-      "changeable": 0,
-      "ext": "https://www.hkybqufgh.com"
-    },
-    {
-      "key": "tvb云播",
-      "name": "TVB • 云播",
-      "type": 3,
-      "api": "https://cdn.jsdmirror.com/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/tvb-cloud.js",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 1,
-      "changeable": 0,
-      "ext": "http://app.tuxianimg.com"
-    },
-    {
-      "key": "哔哩视频",
-      "name": "哔哩 • 影视",
-      "type": 3,
-      "api": "https://cdn.jsdmirror.com/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/biliys.js",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 1,
-      "changeable": 0
     }
   ]
 }
