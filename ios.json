@@ -1,5 +1,5 @@
 {
-  "name": "iOS 三源",
+  "name": "iOS 影视 2",
   "sites": [
     {
       "key": "独播影视",
@@ -12,20 +12,26 @@
       "changeable": 0
     },
     {
-      "key": "cluntop-aigua-video",
-      "name": "爱瓜TV",
+      "key": "cluntop-wencai-mw",
+      "name": "文才影视",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/aigua-video.js",
+      "api": "https://cdn.jsdelivr.net/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/app-mw.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
-      "changeable": 0
+      "changeable": 0,
+      "ext": {
+        "sites": [
+          "https://www.jiabaide.cn",
+          "https://www.sizhengxt.com"
+        ]
+      }
     },
     {
-      "key": "olelive",
-      "name": "欧乐影院 • 外",
+      "key": "哔哩视频",
+      "name": "哔哩 • 影视",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/olelive.js",
+      "api": "https://cdn.jsdelivr.net/gh/HomologyAgent/dxsrc@98920f5b6798034456af4966558435776125d8f9/plugins/catalog/biliys.js",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 1,
