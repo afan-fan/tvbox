@@ -1,8 +1,8 @@
 # 探活结果
 
-最近更新：2026-12-15 22:52 (UTC+8)
+最近更新：2026-12-16 17:02 (UTC+8)
 
-存活 **41** / 41
+存活 **40** / 41
 
 ## 存活
 
@@ -18,10 +18,10 @@
 | 摸鱼 [46KB] | 46 KB | `https://play.iptv365.org/%E6%91%B8%E9%B1%BC%E5%84%BF/api.json` |
 | 南风3 [45KB] | 45 KB | `https://play.iptv365.org/%E5%8D%97%E9%A3%8E/api.json` |
 | 宝盒VIP [41KB] | 41 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/guot55/YGBH/main/vip2.json` |
-| clun-fun [37KB] | 37 KB | `https://clun.top/fun.json` |
 | OK杰克 [36KB] | 36 KB | `https://play.iptv365.org/OK/api.json` |
 | 七夏 [34KB] | 34 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json` |
 | 南风2 [33KB] | 33 KB | `https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json` |
+| clun-fun [37KB] | 33 KB | `https://clun.top/fun.json` |
 | PG [32KB] | 32 KB | `https://www.252035.xyz/p/jsm.json` |
 | 菜妮丝2 [32KB] | 32 KB | `https://play.iptv365.org/%E8%8F%9C%E5%A6%AE%E4%B8%9D/api.json` |
 | 神仙 [31KB] | 31 KB | `http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/api.json` |
@@ -46,7 +46,6 @@
 | 饭太硬 [11KB] | 11 KB | `https://qist.wyfc.qzz.io/fty.json` |
 | 荷城茶秀3 [11KB] | 11 KB | `https://raw.githubusercontent.com/XiaoYiChaHang/tvbox/main/ysj.json` |
 | 高天流云 [9KB] | 9 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/0827.json` |
-| HG [9KB] | 9 KB | `https://api.hgyx.vip/hgyx.json` |
 | 软件哥哥 [8KB] | 8 KB | `http://47.96.82.41:8/api.json` |
 | 动漫 [8KB] | 8 KB | `https://www.yingm.cc/dm/dm.json` |
 
@@ -54,3 +53,4 @@
 
 | 单仓 | 原因 | 地址 |
 |---|---|---|
+| HG [9KB] | URLError | `https://api.hgyx.vip/hgyx.json` |
