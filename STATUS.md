@@ -1,6 +1,6 @@
 # 探活结果
 
-最近更新：2026-12-18 07:16 (UTC+8)
+最近更新：2026-12-19 07:14 (UTC+8)
 
 存活 **40** / 40
 
@@ -43,8 +43,8 @@
 | 荷城茶秀 [16KB] | 15 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json` |
 | 挺好 [15KB] | 15 KB | `http://ztha.top/TVBox/thdjk.json` |
 | 俊于 [14KB] | 14 KB | `http://home.jundie.top:81/top98.json` |
-| 饭太硬 [11KB] | 11 KB | `https://qist.wyfc.qzz.io/fty.json` |
 | 荷城茶秀3 [11KB] | 11 KB | `https://raw.githubusercontent.com/XiaoYiChaHang/tvbox/main/ysj.json` |
+| 饭太硬 [11KB] | 10 KB | `https://qist.wyfc.qzz.io/fty.json` |
 | 高天流云 [9KB] | 9 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/0827.json` |
 | 软件哥哥 [8KB] | 8 KB | `http://47.96.82.41:8/api.json` |
 | 动漫 [8KB] | 8 KB | `https://www.yingm.cc/dm/dm.json` |
