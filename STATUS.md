@@ -1,8 +1,8 @@
 # 探活结果
 
-最近更新：2026-12-19 07:14 (UTC+8)
+最近更新：2026-12-20 06:40 (UTC+8)
 
-存活 **40** / 40
+存活 **39** / 40
 
 ## 存活
 
@@ -39,7 +39,6 @@
 | dxawi [17KB] | 17 KB | `http://dxawi.github.io/0/0.json` |
 | tv(FongMi) [17KB] | 17 KB | `https://www.252035.xyz/z/FongMi.json` |
 | 小米2 [17KB] | 17 KB | `https://play.iptv365.org/%E5%B0%8F%E7%B1%B3/api.json` |
-| ls660飞猫 [16KB] | 16 KB | `https://www.ls660.com/TV/feimao.json` |
 | 荷城茶秀 [16KB] | 15 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json` |
 | 挺好 [15KB] | 15 KB | `http://ztha.top/TVBox/thdjk.json` |
 | 俊于 [14KB] | 14 KB | `http://home.jundie.top:81/top98.json` |
@@ -53,3 +52,4 @@
 
 | 单仓 | 原因 | 地址 |
 |---|---|---|
+| ls660飞猫 [16KB] | RemoteDisconnected | `https://www.ls660.com/TV/feimao.json` |
