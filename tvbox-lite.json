@@ -1,8 +1,12 @@
 {
   "urls": [
     {
-      "name": "饭太硬 · 玩偶哥哥 / 荐片 / 热播",
+      "name": "饭太硬 · 精选（玩偶哥哥 / 荐片 / 热播 / 橘猫）",
       "url": "https://cdn.jsdelivr.net/gh/afan-fan/tvbox@main/sites/fty.json"
+    },
+    {
+      "name": "饭太硬 · 完整",
+      "url": "https://www.xn--sss604efuw.cc/tv"
     },
     {
       "name": "Qist · 玩偶 / 荐片 / 热播",

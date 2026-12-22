@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "https://cdn.jsdelivr.net/gh/afan-fan/tvbox@main/sites/"
 STATIONS = {
-    "fty.json": ("玩偶", "荐片", "热播", "MDrive"),
+    "fty.json": ("玩偶", "荐片", "热播", "剧迷", "MDrive"),
     "qist.json": ("玩偶", "荐片", "热播影视", "配置中心"),
     "feimao.json": ("荐片", "config"),
 }
@@ -22,6 +22,7 @@ def check():
     for entry, count in (("tvbox.json", 3), ("tvbox-lite.json", 2), ("tvbox-mini.json", 1)):
         urls = load(entry)["urls"]
         wanted = [PREFIX + filename for filename in list(STATIONS)[:count]]
+        wanted.insert(1, "https://www.xn--sss604efuw.cc/tv")
         if [item["url"] for item in urls] != wanted or not all(item["name"] for item in urls):
             raise ValueError(f"{entry} 的仓库地址或顺序不匹配")
 
@@ -38,6 +39,9 @@ def check():
         if any(site.get("searchable") != 1 for site in sites[:-1]) or sites[-1]["searchable"]:
             raise ValueError(f"{filename} 搜索范围异常")
         if filename == "fty.json":
+            orange = sites[3]
+            if orange["api"] != "csp_JumiTvGuard" or "橘猫" not in orange["name"] or orange["quickSearch"] != 1:
+                raise ValueError("橘猫站点或快速搜索参数错误")
             drive = sites[0]["ext"]["Cloud-drive"]
             if not drive or drive != sites[-1]["ext"]["Cloud-drive"] or not sites[2]["ext"]:
                 raise ValueError("玩偶、云盘或热播参数缺失")
