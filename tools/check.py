@@ -1,116 +1,48 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""TVBox 多仓探活脚本（纯标准库，无需第三方依赖）。
-
-用法:
-    python tools/check.py                 # 探活并原地更新 tvbox.json / tvbox-lite.json / tvbox-mini.json
-    python tools/check.py --dry-run       # 只打印结果，不改文件
-
-判定规则:
-    HTTP 200 且响应体包含 "sites" / "urls" / "spider" 之一 => 存活
-    其余（404 / 5xx / 返回 HTML / 超时 / 连接失败）      => 判死，从多仓里剔除
-"""
+"""只读校验三个多仓入口与本仓的站点文件。兼容原有的 --dry-run 参数。"""
 
 import json
-import os
-import ssl
-import sys
-import urllib.error
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone, timedelta
+import re
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FULL = os.path.join(ROOT, "tvbox.json")
-LITE = os.path.join(ROOT, "tvbox-lite.json")
-MINI = os.path.join(ROOT, "tvbox-mini.json")
-STATUS = os.path.join(ROOT, "STATUS.md")
-
-UA = "okhttp/3.15"
-TIMEOUT = 12
-WORKERS = 16
-CN = timezone(timedelta(hours=8))
-
-# 国内可达性判断：这些前缀视为国内友好，用于生成 lite / mini
-SLOW_PREFIX = ("https://raw.githubusercontent.com", "https://pastebin.com")
-
-
-def probe(entry):
-    url = entry.get("url", "")
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
-        with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
-            body = r.read(512 * 1024).decode("utf-8", "ignore")
-            ok = ('"sites"' in body) or ('"urls"' in body) or ('"spider"' in body)
-            return dict(entry, ok=ok, size=len(body), code=r.status, note="" if ok else "非配置内容")
-    except urllib.error.HTTPError as e:
-        return dict(entry, ok=False, size=0, code=e.code, note="HTTP %s" % e.code)
-    except Exception as e:  # noqa: BLE001
-        return dict(entry, ok=False, size=0, code="ERR", note=type(e).__name__)
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = "https://cdn.jsdelivr.net/gh/afan-fan/tvbox@main/sites/"
+STATIONS = {
+    "fty.json": ("玩偶", "荐片", "热播", "MDrive"),
+    "qist.json": ("玩偶", "荐片", "热播影视", "配置中心"),
+    "feimao.json": ("荐片", "config"),
+}
 
 
 def load(path):
-    with open(path, "r", encoding="utf-8-sig") as f:
-        data = json.load(f)
-    if isinstance(data, list):
-        return data
-    return data.get("urls") or data.get("stores") or []
+    return json.loads((ROOT / path).read_text(encoding="utf-8-sig"))
 
 
-def save(path, entries):
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump({"urls": entries}, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+def check():
+    for entry, count in (("tvbox.json", 3), ("tvbox-lite.json", 2), ("tvbox-mini.json", 1)):
+        urls = load(entry)["urls"]
+        wanted = [PREFIX + filename for filename in list(STATIONS)[:count]]
+        if [item["url"] for item in urls] != wanted or not all(item["name"] for item in urls):
+            raise ValueError(f"{entry} 的仓库地址或顺序不匹配")
 
-
-def main():
-    dry = "--dry-run" in sys.argv
-    entries = load(FULL)
-    print("probing %d entries ..." % len(entries))
-
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        results = list(pool.map(probe, entries))
-
-    alive = [r for r in results if r["ok"]]
-    dead = [r for r in results if not r["ok"]]
-    print("alive %d / %d" % (len(alive), len(results)))
-
-    # 保留 ok/size/name/url，丢掉临时字段
-    clean = [{"name": r["name"], "url": r["url"]} for r in alive]
-    domestic = [c for c in clean if not c["url"].startswith(SLOW_PREFIX)]
-
-    if not dry:
-        save(FULL, clean)
-        save(LITE, domestic[:16])
-        save(MINI, domestic[:8])
-
-        lines = [
-            "# 探活结果",
-            "",
-            "最近更新：%s (UTC+8)" % datetime.now(CN).strftime("%Y-%m-%d %H:%M"),
-            "",
-            "存活 **%d** / %d" % (len(alive), len(results)),
-            "",
-            "## 存活",
-            "",
-            "| 单仓 | 大小 | 地址 |",
-            "|---|---|---|",
-        ]
-        for r in sorted(alive, key=lambda x: -x["size"]):
-            lines.append("| %s | %.0f KB | `%s` |" % (r["name"], r["size"] / 1024.0, r["url"]))
-        lines += ["", "## 已失效（已从多仓剔除）", "", "| 单仓 | 原因 | 地址 |", "|---|---|---|"]
-        for r in dead:
-            lines.append("| %s | %s | `%s` |" % (r["name"], r["note"] or r["code"], r["url"]))
-        lines.append("")
-        with open(STATUS, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines))
-        print("written: tvbox.json / tvbox-lite.json / tvbox-mini.json / STATUS.md")
-
-    return 0 if alive else 1
+    for filename, keys in STATIONS.items():
+        config = load(Path("sites") / filename)
+        if not re.fullmatch(r"https://[^\s;]+;md5;[a-fA-F0-9]{32}", config["spider"]):
+            raise ValueError(f"{filename} 的插件地址或校验字段缺失")
+        sites = config["sites"]
+        if tuple(site["key"] for site in sites) != keys:
+            raise ValueError(f"{filename} 的站点或顺序不匹配")
+        for site in sites:
+            if site["type"] != 3 or not site["api"].startswith("csp_") or not site["name"]:
+                raise ValueError(f"{filename} 站点缺少必要字段")
+        if any(site.get("searchable") != 1 for site in sites[:-1]) or sites[-1]["searchable"]:
+            raise ValueError(f"{filename} 搜索范围异常")
+        if filename == "fty.json":
+            drive = sites[0]["ext"]["Cloud-drive"]
+            if not drive or drive != sites[-1]["ext"]["Cloud-drive"] or not sites[2]["ext"]:
+                raise ValueError("玩偶、云盘或热播参数缺失")
+    print("三个多仓入口和三份子仓的结构已核对。未联网，未验证播放。")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    check()

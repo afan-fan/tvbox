@@ -1,54 +1,9 @@
-# 探活结果
+# 固定站点清单
 
-最近更新：2026-12-22 09:56 (UTC+8)
+| 子仓 | 参与搜索的站点 | 单独保留的功能 | 配置来源 |
+| --- | --- | --- | --- |
+| [饭太硬](sites/fty.json) | 玩偶哥哥、荐片、热播 | 我的云盘 | [发布页](https://www.饭太硬.cc/) · [公开配置](https://github.com/JianghaoPi/my-tvbox-sources/blob/aff51c0ecc03616ffed6b0e0df4c2a7f5388c19b/output/fantaiying.json) |
+| [Qist](sites/qist.json) | 玩偶、荐片、热播 | 配置中心 | [家庭合集](https://github.com/qist/tvbox/blob/30a440beb28b6347e878adf0bc875eab1d5b94ab/jsm.json) · [玩偶站点](https://www.wogg.net/) |
+| [肥猫](sites/feimao.json) | 荐片 | 配置中心 | [发布页](https://肥猫.net/) |
 
-存活 **39** / 39
-
-## 存活
-
-| 单仓 | 大小 | 地址 |
-|---|---|---|
-| 雷蒙 [397KB] | 396 KB | `https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json` |
-| 拾光趣乐屋 [98KB] | 98 KB | `https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json` |
-| 宝盒4K [90KB] | 90 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/guot55/YGBH/main/pro.json` |
-| 业余 [84KB] | 84 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/yydfys/yydf/main/yydf/yydfjk.json` |
-| 小苹果 [74KB] | 74 KB | `https://kjsc0310.github.io/tvy/jk9.json` |
-| 分享者 [74KB] | 74 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/maoystv/6/main/001.json` |
-| 刘备 [49KB] | 49 KB | `https://raw.liucn.cc/box/m.json` |
-| 摸鱼 [46KB] | 46 KB | `https://play.iptv365.org/%E6%91%B8%E9%B1%BC%E5%84%BF/api.json` |
-| 南风3 [45KB] | 45 KB | `https://play.iptv365.org/%E5%8D%97%E9%A3%8E/api.json` |
-| 宝盒VIP [41KB] | 41 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/guot55/YGBH/main/vip2.json` |
-| OK杰克 [36KB] | 36 KB | `https://play.iptv365.org/OK/api.json` |
-| 七夏 [34KB] | 34 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/xzwei528/qixia/main/qixia.json` |
-| 南风2 [33KB] | 33 KB | `https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json` |
-| clun-fun [37KB] | 33 KB | `https://clun.top/fun.json` |
-| PG [32KB] | 32 KB | `https://www.252035.xyz/p/jsm.json` |
-| 菜妮丝2 [32KB] | 32 KB | `https://play.iptv365.org/%E8%8F%9C%E5%A6%AE%E4%B8%9D/api.json` |
-| 神仙 [31KB] | 31 KB | `http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/api.json` |
-| 盒子4K [28KB] | 27 KB | `http://xhztv.top/4k.json` |
-| 小马 [28KB] | 27 KB | `https://szyyds.cn/tv/x.json` |
-| 茄子库 [25KB] | 26 KB | `https://700sjro44343.vicp.fun/eggp/qzku/tv.json` |
-| 潇洒 [25KB] | 25 KB | `https://qist.wyfc.qzz.io/xiaosa/api.json` |
-| 香雅情 [23KB] | 23 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json` |
-| 肥猫(临时) [21KB] | 21 KB | `https://play.iptv365.org/%E8%82%A5%E7%8C%AB/api.json` |
-| 胜寒 [19KB] | 19 KB | `https://raw.bgithub.xyz/hanhan8127/TVBox/main/hanXC.json` |
-| 环宇轩 [18KB] | 18 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/xnftv/xnf/main/hyxuan.json` |
-| 小盒子 [18KB] | 18 KB | `http://xhztv.top/xhz` |
-| 小盒子 [18KB] | 18 KB | `http://xhztv.top/xhz/` |
-| 公众号【武志红的杂货铺】 [17KB] | 17 KB | `https://dxawi.github.io/0/0.json` |
-| dxawi [17KB] | 17 KB | `http://dxawi.github.io/0/0.json` |
-| tv(FongMi) [17KB] | 17 KB | `https://www.252035.xyz/z/FongMi.json` |
-| 小米2 [17KB] | 17 KB | `https://play.iptv365.org/%E5%B0%8F%E7%B1%B3/api.json` |
-| 荷城茶秀 [16KB] | 15 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json` |
-| 挺好 [15KB] | 15 KB | `http://ztha.top/TVBox/thdjk.json` |
-| 俊于 [14KB] | 14 KB | `http://home.jundie.top:81/top98.json` |
-| 荷城茶秀3 [11KB] | 11 KB | `https://raw.githubusercontent.com/XiaoYiChaHang/tvbox/main/ysj.json` |
-| 饭太硬 [11KB] | 10 KB | `https://qist.wyfc.qzz.io/fty.json` |
-| 高天流云 [9KB] | 9 KB | `https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/0827.json` |
-| 软件哥哥 [8KB] | 8 KB | `http://47.96.82.41:8/api.json` |
-| 动漫 [8KB] | 8 KB | `https://www.yingm.cc/dm/dm.json` |
-
-## 已失效（已从多仓剔除）
-
-| 单仓 | 原因 | 地址 |
-|---|---|---|
+检查脚本只核对本仓入口顺序、站点字段、搜索设置和插件地址格式。运行结果见 [Actions](https://github.com/afan-fan/tvbox/actions/workflows/check.yml)。各站的实际播放状态需要在客户端确认。
